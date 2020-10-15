@@ -13,6 +13,14 @@ namespace BriefTask1
                 Console.WriteLine("Please enter a command: ");
                 string Input = Console.ReadLine();
                 string answer = Input;
+                if (Input == commandList[0])
+                {
+                    Environment.Exit(0);
+                }
+                if (Input == commandList[3])
+                {
+                    Console.WriteLine("This is only a test");
+                }
             }
             static int Addition(int num1, int num2)
             {
@@ -24,6 +32,19 @@ namespace BriefTask1
                 Console.WriteLine("Enter two numbers to perform subtraction");
                 return num1 - num2;
             }
+            static int Division(int num1, int num2)
+            {
+                Console.WriteLine("Enter two numbers to perform division");
+                return num1 / num2;
+            }
+            static int Multiplication(int num1, int num2)
+            {
+                Console.WriteLine("Enter two numbers to perform multiplication");
+                return num1 * num2;
+            }
         }
+    }
+
+    }
     }
 }
