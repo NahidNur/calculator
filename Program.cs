@@ -12,7 +12,7 @@ namespace BriefTask1
                 Console.WriteLine("For a list of commands please enter \'help\'");
                 Console.WriteLine("Please enter a command: ");
                 string Input = Console.ReadLine();
-                string answer = Input;
+                string Answer = Input;
                 if (Input == commandList[0])
                 {
                     Environment.Exit(0);
@@ -24,23 +24,34 @@ namespace BriefTask1
             }
             static int Addition(int num1, int num2)
             {
-                Console.WriteLine("Enter two numbers to perform addition");
+
                 return num1 + num2;
             }
             static int Subtraction(int num1, int num2)
             {
-                Console.WriteLine("Enter two numbers to perform subtraction");
+
                 return num1 - num2;
             }
             static int Division(int num1, int num2)
             {
-                Console.WriteLine("Enter two numbers to perform division");
+
                 return num1 / num2;
             }
             static int Multiplication(int num1, int num2)
             {
-                Console.WriteLine("Enter two numbers to perform multiplication");
+
                 return num1 * num2;
+            }
+
+            static int ToThePowerOf(int num1, int num2)
+            {
+                int Result = (int)Math.Pow(num1, num2);
+                return Result;
+            }
+            static int TenToThePowerOf(int num)
+            {
+                int Result = (int)Math.Pow(10, num);
+                return Result;
             }
         }
     }
