@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq; //To check lists and strings
 using System.IO; //To read out calculator manual
+using System.Reflection.Metadata.Ecma335;
 
 //Problem with the program; calculator can only do single digit numbers
 namespace BriefTask1
@@ -8,7 +9,7 @@ namespace BriefTask1
     class Program
     {
         // There will be only one instance of this list of commands so static keyword is used
-        static string[] commands = { "quit", "help", "+", "-", "*", "/", "^", "%" };
+        static string[] commands = { "quit", "help", "+", "-", "*", "/", "^", "%", "10^", "1/x", "!" };
 
         static void Main(string[] args)
         {
@@ -79,7 +80,25 @@ namespace BriefTask1
             // Function will decide what will happen according to input
             static double Calculate(double FirstNumber, double SecondNumber, string Operation)
             {
+                string StringFirstNumber = Convert.ToString(FirstNumber);
+                string StringSecondNumber = Convert.ToString(SecondNumber);
                 double Result = 0;
+                if (StringFirstNumber.Contains("pi"))
+                {
+                    FirstNumber = Math.PI;
+                }
+                if (StringSecondNumber.Contains("pi"))
+                {
+                    SecondNumber = Math.PI;
+                }
+                if (StringFirstNumber.Contains("e"))
+                {
+                    FirstNumber = Math.E;
+                }
+                if (StringSecondNumber.Contains("e"))
+                {
+                    SecondNumber = Math.E;
+                }
                 switch (Operation)
                 {
                     case "+":
@@ -118,6 +137,15 @@ namespace BriefTask1
                     case "factorial":
                         Result = Factorial(FirstNumber);
                         break;
+                    case "sqrt":
+                    case "square root":
+                        Result = SquareRoot(FirstNumber);
+                        break;
+                    case "q":
+                    case "quit":
+                        QuitProgram();
+                        break;
+
                 }
                 return Result;
             }
@@ -172,6 +200,11 @@ namespace BriefTask1
                 return n;
             }
 
+            static double SquareRoot(double num)
+            {
+                double Result = Math.Sqrt(num);
+                return Result;
+            }
         }
 
     }
