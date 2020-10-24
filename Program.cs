@@ -1,30 +1,71 @@
 ﻿using System;
 using System.Linq; //To check lists and strings
 using System.IO; //To read out calculator manual
-using System.Reflection.Metadata.Ecma335;
-
 //Problem with the program; calculator can only do single digit numbers
 namespace BriefTask1
 {
     class Program
     {
-        // There will be only one instance of this list of commands so static keyword is used
-        static string[] commands = { "quit", "help", "+", "-", "*", "/", "^", "%", "10^", "1/x", "!" };
-
+        // There will be only one instance of these object in the program class so static is used here
+        static string[] commands = { "quit", "help", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
+        static string[] symbols = { "pi", "e", "answer" };
+        public static bool isDone = false;
+        public static bool firstOperationPerformed = false;
+        public static double answer = 0;
         static void Main(string[] args)
         {
+            while (isDone == false)
+            {
+                InputFunction();
+            }
+            QuitProgram();
             static void InputFunction()
             {
                 // Put commands into here
                 Console.WriteLine("For a list of commands please enter \'help\'");
                 double FirstInput = SetNumber("Enter first number: ");
                 double SecondInput = SetNumber("Enter second number: ");
+                string StringFirstNumber = Convert.ToString(FirstInput);
+                string StringSecondNumber = Convert.ToString(SecondInput);
+
                 string CommandInput = SetCommand("Enter the operation you would like to perform:\n" +
                     "To enter an operation, type in it\'s respective symbol\n" +
-                    " e.g. Addition is \'+\' ");
-                double answer = Calculate(FirstInput, SecondInput, CommandInput);
+                    " e.g. Addition is + ");
+                answer = Calculate(FirstInput, SecondInput, CommandInput);
+                firstOperationPerformed = true;
+                Console.WriteLine("Your current stored answer is" + answer + "\nTo use your answer in an operation, simply type ans whenever prompted for your next number");
+
             }
 
+            static double ReplaceValue(string value)
+            {
+                double valueAssigned = 0;
+                if (value.Contains("pi"))
+                {
+                    valueAssigned = Math.PI;
+                }
+                if (value.Contains("pi"))
+                {
+                    valueAssigned = Math.PI;
+                }
+                if (value.Contains("e"))
+                {
+                    valueAssigned = Math.E;
+                }
+                if (value.Contains("e"))
+                {
+                    valueAssigned = Math.E;
+                }
+                if (value.Contains("ans"))
+                {
+                    valueAssigned = answer;
+                }
+                if (value.Contains("ans"))
+                {
+                    valueAssigned = answer;
+                }
+                return valueAssigned;
+            }
             // Asks for number using prompt in outputText argument
             static double SetNumber(string outputText)
             {
@@ -41,13 +82,19 @@ namespace BriefTask1
                 return double.Parse(tempInput);
             }
 
+
+            static bool isValidSymbol(string input)
+            {
+                return symbols.Contains(input);
+            }
+
             // Check to see if command entered exists in the program class list
             static bool IsValidOperation(string input)
             {
                 return commands.Contains(input); // Checks array inside program class 
                                                  // to see if command matches with user's input
             }
-            
+
             // 
             static string SetCommand(string outputText)
             {
@@ -73,32 +120,15 @@ namespace BriefTask1
                 }
                 else
                 {
+                    isDone = false;
                     InputFunction();
                 }
-                
+
             }
             // Function will decide what will happen according to input
             static double Calculate(double FirstNumber, double SecondNumber, string Operation)
             {
-                string StringFirstNumber = Convert.ToString(FirstNumber);
-                string StringSecondNumber = Convert.ToString(SecondNumber);
                 double Result = 0;
-                if (StringFirstNumber.Contains("pi"))
-                {
-                    FirstNumber = Math.PI;
-                }
-                if (StringSecondNumber.Contains("pi"))
-                {
-                    SecondNumber = Math.PI;
-                }
-                if (StringFirstNumber.Contains("e"))
-                {
-                    FirstNumber = Math.E;
-                }
-                if (StringSecondNumber.Contains("e"))
-                {
-                    SecondNumber = Math.E;
-                }
                 switch (Operation)
                 {
                     case "+":
@@ -107,7 +137,7 @@ namespace BriefTask1
                         break;
                     case "-":
                     case "subtraction":
-                        Result = Subtraction(FirstNumber,SecondNumber);
+                        Result = Subtraction(FirstNumber, SecondNumber);
                         break;
                     case "*":
                     case "multiplication":
@@ -143,10 +173,28 @@ namespace BriefTask1
                         break;
                     case "q":
                     case "quit":
+                        isDone = true;
                         QuitProgram();
                         break;
-
                 }
+
+                // Modify output according to type of operation performed
+                //first statement covers +,-,*,/,% and power
+                if (Operation == commands[2] || Operation == commands[3] || Operation == commands[4] || Operation == commands[5] || Operation == commands[6] || Operation == commands[7])
+                {
+                    Console.WriteLine("Result of {0} {1} {2} = {3}", FirstNumber, Operation, SecondNumber, Result);
+                }
+                //second statement covers both 10 power, inverse and square root
+                if (Operation == commands[8] || Operation == commands[9] || Operation == commands[11])
+                {
+                    Console.WriteLine("Result of {0}{1} = {2}", Operation, FirstNumber, Result);
+                }
+                //last statement covers factorial
+                if (Operation == commands[10])
+                {
+                    Console.WriteLine("Result of {0}{1} = {2}", FirstNumber, Operation, Result);
+                }
+
                 return Result;
             }
             // Basic arithmetic functions here   
@@ -206,6 +254,5 @@ namespace BriefTask1
                 return Result;
             }
         }
-
     }
 }
