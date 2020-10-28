@@ -1,16 +1,19 @@
 ﻿using System;
 using System.Linq; //To check lists and strings
-using System.IO; //To read out calculator manual
-//Problem with the program; calculator can only do single digit numbers
+
+// check symbol using switch
+// bool function checking if input is number
+// defualt; validInput = isNumber(input)
+// isNumber returns true if:
+// all characters in input are DIGITS OR all characters in input are DIGITS except for one.
 namespace BriefTask1
 {
     class Program
     {
         // There will be only one instance of these object in the program class so static is used here
         static string[] commands = { "quit", "help", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
-        static string[] symbols = { "pi", "e", "answer" };
+        static string[] symbols = { "pi", "e", "ans", "cancel" ,"quit"};
         public static bool isDone = false;
-        public static bool firstOperationPerformed = false;
         public static double answer = 0;
         static void Main(string[] args)
         {
@@ -23,63 +26,69 @@ namespace BriefTask1
             {
                 // Put commands into here
                 Console.WriteLine("For a list of commands please enter \'help\'");
-                double FirstInput = SetNumber("Enter first number: ");
-                double SecondInput = SetNumber("Enter second number: ");
-                string StringFirstNumber = Convert.ToString(FirstInput);
-                string StringSecondNumber = Convert.ToString(SecondInput);
+                double FirstInput = AssignValue("Enter first number: ");
+                double SecondInput = AssignValue("Enter second number: ");
 
-                string CommandInput = SetCommand("Enter the operation you would like to perform:\n" +
+                string CommandInput = SetCommand(
+                    "Enter the operation you would like to perform:\n" +
                     "To enter an operation, type in it\'s respective symbol\n" +
-                    " e.g. Addition is + ");
+                    " e.g. Addition is + \n" +
+                    "You can also enter any commands here if you wish: ");
                 answer = Calculate(FirstInput, SecondInput, CommandInput);
-                firstOperationPerformed = true;
-                Console.WriteLine("Your current stored answer is" + answer + "\nTo use your answer in an operation, simply type ans whenever prompted for your next number");
+                Console.WriteLine("Your current stored answer is " + answer + "\nTo use your answer in an operation, simply type ans whenever prompted for your next number: ");
 
             }
 
-            static double ReplaceValue(string value)
+            static double AssignValue(string outputText)
             {
+                string value = Console.ReadLine();
+                Console.Write(outputText); // Prompts user for input
+                while (!isValidSymbol(value)) // Calls function to check if symbol is valid
+                                                     // performs loop if symbol doesn't work until user enters valid command
+                {
+                    Console.WriteLine("Input not available!"); // Prompt user again for valid input
+                    Console.Write(outputText);
+                    value = Console.ReadLine();
+                }
                 double valueAssigned = 0;
-                if (value.Contains("pi"))
+                switch (value)
                 {
-                    valueAssigned = Math.PI;
-                }
-                if (value.Contains("pi"))
-                {
-                    valueAssigned = Math.PI;
-                }
-                if (value.Contains("e"))
-                {
-                    valueAssigned = Math.E;
-                }
-                if (value.Contains("e"))
-                {
-                    valueAssigned = Math.E;
-                }
-                if (value.Contains("ans"))
-                {
-                    valueAssigned = answer;
-                }
-                if (value.Contains("ans"))
-                {
-                    valueAssigned = answer;
+                    case "pi":
+                        valueAssigned = Math.PI;
+                        break;
+                    case "e":
+                        valueAssigned = Math.E;
+                        break;
+                    case "ans":
+                        valueAssigned = answer;
+                        break;
+                    case "cancel":
+                        Console.WriteLine("Answer and input have been set to 0");
+                        answer = 0;
+                        valueAssigned = 0;
+                        break;
+                    case "quit":
+                        isDone = true;
+                        QuitProgram();
+                        break;
+                    default:
+                        valueAssigned = SetNumber(value);
+                        break;
                 }
                 return valueAssigned;
+
             }
             // Asks for number using prompt in outputText argument
-            static double SetNumber(string outputText)
+            static double SetNumber(string checkValue)
             {
                 double parse;
-                Console.Write(outputText); // Prompts user for number input
-                string tempInput = Console.ReadLine(); // Waits for input
-                while (!double.TryParse(tempInput, out parse)) // Trys to parse input 
+                while (!double.TryParse(checkValue, out parse)) // Trys to parse input 
                                                                // Starts loop if data type is incorrect
                 {
-                    Console.WriteLine("Incorrect input !");
-                    Console.Write(outputText);
-                    tempInput = Console.ReadLine();
+                    Console.WriteLine("Incorrect input!\nPlease enter your number again: ");
+                    checkValue = Console.ReadLine();
                 }
-                return double.Parse(tempInput);
+                return double.Parse(checkValue);
             }
 
 
@@ -171,10 +180,13 @@ namespace BriefTask1
                     case "square root":
                         Result = SquareRoot(FirstNumber);
                         break;
-                    case "q":
                     case "quit":
                         isDone = true;
                         QuitProgram();
+                        break;
+                    default:
+                        Console.WriteLine("Error has occured, ending program");
+                        Environment.Exit(0);
                         break;
                 }
 
