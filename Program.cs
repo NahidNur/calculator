@@ -11,7 +11,7 @@ namespace BriefTask1
     class Program
     {
         // There will be only one instance of these object in the program class so static is used here
-        static string[] commands = { "quit", "help", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
+        static string[] commands = { "quit", "help", "addition", "subtraction", "multiplication", "division", "power", "modulus", "ten to the power", "inverse", "factorial", "square root", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
         static string[] symbols = { "pi", "e", "ans", "cancel" ,"quit"};
         public static bool isDone = false;
         public static double answer = 0;
@@ -34,22 +34,50 @@ namespace BriefTask1
                     "To enter an operation, type in it\'s respective symbol\n" +
                     " e.g. Addition is + \n" +
                     "You can also enter any commands here if you wish: ");
-                answer = Calculate(FirstInput, SecondInput, CommandInput);
+                try
+                {
+                    answer = Calculate(FirstInput, SecondInput, CommandInput);
+                }
+                catch
+                {
+                    Console.WriteLine("Error occured, please check your inputs and try again");
+                    InputFunction();
+                }
+
                 Console.WriteLine("Your current stored answer is " + answer + "\nTo use your answer in an operation, simply type ans whenever prompted for your next number: ");
 
             }
 
             static double AssignValue(string outputText)
             {
-                string value = Console.ReadLine();
-                Console.Write(outputText); // Prompts user for input
-                while (!isValidSymbol(value)) // Calls function to check if symbol is valid
-                                                     // performs loop if symbol doesn't work until user enters valid command
+                Console.WriteLine(outputText);
+                string inputValue = Console.ReadLine();
+                double value = 0;
+                bool validNumber, validSymbol;
+                validNumber = isValidNumber(inputValue);
+                validSymbol = isValidSymbol(inputValue);
+                if (validNumber == true)
                 {
-                    Console.WriteLine("Input not available!"); // Prompt user again for valid input
-                    Console.Write(outputText);
-                    value = Console.ReadLine();
+                    value = Convert.ToDouble(inputValue);
                 }
+                if (validSymbol == true)
+                {
+                    value = SetSymbol(inputValue);
+                }
+                return value;
+            }
+            // Asks for number using prompt in outputText argument
+            static bool isValidNumber(string checkValue)
+            {
+                bool isValidNumber;
+                double parse;
+                isValidNumber = double.TryParse(checkValue, out parse); // Trys to parse input
+                
+                return isValidNumber;
+            }
+
+            static double SetSymbol(string value)
+            {
                 double valueAssigned = 0;
                 switch (value)
                 {
@@ -71,26 +99,9 @@ namespace BriefTask1
                         isDone = true;
                         QuitProgram();
                         break;
-                    default:
-                        valueAssigned = SetNumber(value);
-                        break;
                 }
                 return valueAssigned;
-
             }
-            // Asks for number using prompt in outputText argument
-            static double SetNumber(string checkValue)
-            {
-                double parse;
-                while (!double.TryParse(checkValue, out parse)) // Trys to parse input 
-                                                               // Starts loop if data type is incorrect
-                {
-                    Console.WriteLine("Incorrect input!\nPlease enter your number again: ");
-                    checkValue = Console.ReadLine();
-                }
-                return double.Parse(checkValue);
-            }
-
 
             static bool isValidSymbol(string input)
             {
