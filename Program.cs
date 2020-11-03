@@ -11,7 +11,7 @@ namespace BriefTask1
     class Program
     {
         // There will be only one instance of these object in the program class so static is used here
-        static string[] commands = { "quit", "help", "addition", "subtraction", "multiplication", "division", "power", "modulus", "ten to the power", "inverse", "factorial", "square root", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
+        static string[] commands = { "quit", "addition", "subtraction", "multiplication", "division", "power", "modulus", "ten to the power", "inverse", "factorial", "square root", "+", "-", "*", "/", "%", "^", "10^", "1/x", "!", "sqrt", };
         static string[] symbols = { "pi", "e", "ans", "cancel" ,"quit"};
         public static bool isDone = false;
         public static double answer = 0;
@@ -25,7 +25,7 @@ namespace BriefTask1
             static void InputFunction()
             {
                 // Put commands into here
-                Console.WriteLine("For a list of commands please enter \'help\'");
+                
                 double FirstInput = AssignValue("Enter first number: ");
                 double SecondInput = AssignValue("Enter second number: ");
 
