@@ -17,7 +17,7 @@ namespace BriefTask1
         public static double answer = 0;
         static void Main(string[] args)
         {
-            while (isDone == false)
+            while (isDone == false)//program loop
             {
                 InputFunction();
             }
@@ -26,15 +26,16 @@ namespace BriefTask1
             {
                 // Put commands into here
                 
-                double FirstInput = AssignValue("Enter first number: ");
-                double SecondInput = AssignValue("Enter second number: ");
+                double FirstInput = AssignValue("Enter first number: ");//first input
+                double SecondInput = AssignValue("Enter second number: ");//second input
 
+                //user gets to decide what to do at this point
                 string CommandInput = SetCommand(
                     "Enter the operation you would like to perform:\n" +
                     "To enter an operation, type in it\'s respective symbol\n" +
                     " e.g. Addition is + \n" +
                     "You can also enter any commands here if you wish: ");
-                try
+                try //try statement in case certain values are entered
                 {
                     answer = Calculate(FirstInput, SecondInput, CommandInput);
                 }
@@ -50,13 +51,13 @@ namespace BriefTask1
 
             static double AssignValue(string outputText)
             {
-                Console.WriteLine(outputText);
-                string inputValue = Console.ReadLine();
-                double value = 0;
-                bool validNumber, validSymbol;
-                validNumber = isValidNumber(inputValue);
+                Console.WriteLine(outputText);//gives prompt
+                string inputValue = Console.ReadLine();//waits for input
+                double value = 0;//set value for returning
+                bool validNumber, validSymbol;//bools used for conditional
+                validNumber = isValidNumber(inputValue);// functions check for format of input
                 validSymbol = isValidSymbol(inputValue);
-                if (validNumber == true)
+                if (validNumber == true)//conditional based on bools
                 {
                     value = Convert.ToDouble(inputValue);
                 }
@@ -79,7 +80,8 @@ namespace BriefTask1
             static double SetSymbol(string value)
             {
                 double valueAssigned = 0;
-                switch (value)
+                switch (value) //switch statement based on what value is entered
+                               //value is changed corresponding to input
                 {
                     case "pi":
                         valueAssigned = Math.PI;
@@ -103,9 +105,11 @@ namespace BriefTask1
                 return valueAssigned;
             }
 
+            // Check to see if symbol entered exists in the program class list
             static bool isValidSymbol(string input)
             {
-                return symbols.Contains(input);
+                return symbols.Contains(input);// Checks array inside program class 
+                                               // to see if symbol matches with user's input
             }
 
             // Check to see if command entered exists in the program class list
@@ -149,7 +153,7 @@ namespace BriefTask1
             static double Calculate(double FirstNumber, double SecondNumber, string Operation)
             {
                 double Result = 0;
-                switch (Operation)
+                switch (Operation) //swtich statement depending on type of operation input
                 {
                     case "+":
                     case "addition":
